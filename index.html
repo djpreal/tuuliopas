@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0b1220">
-  <title>7pv Aamusää & Windsurf — Harri</title>
+  <title>Tuuliopas — 7pv Sää & Windsurf</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -15,7 +15,7 @@
       background: #0b1220;
       color: #e5edf8;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      max-width: 820px;
+      max-width: 860px;
     }
     .panel {
       background: #151f30;
@@ -24,8 +24,9 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    h1 { font-size: 20px; margin: 0 0 10px; }
+    h1 { font-size: 20px; margin: 0 0 8px; }
     h2 { font-size: 15px; margin: 0 0 10px; color: #e2e8f0; }
+    .submeta { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
     .row {
       display: flex;
       flex-wrap: wrap;
@@ -37,26 +38,38 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      flex: 1 1 140px;
+      flex: 1 1 130px;
     }
     label { font-size: 12px; color: #9eb0c8; }
-    select, input[type="time"], input[type="number"] {
+    select, input[type="time"], input[type="number"], input[type="text"] {
       width: 100%;
       background: #0d1726;
       color: #fff;
       border: 1px solid #40516a;
-      padding: 11px 10px;
+      padding: 10px;
       border-radius: 8px;
-      font-size: 16px; /* Estää iPhonen automaattisen zoomauksen */
+      font-size: 16px;
       min-height: 44px;
     }
-    .temp { font-size: 42px; font-weight: bold; color: #38bdf8; margin: 4px 0; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      background: #1e2d44;
+      color: #dbeafe;
+      border: 1px solid #385070;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .chip.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .temp { font-size: 40px; font-weight: bold; color: #38bdf8; margin: 4px 0; }
     .desc { font-size: 15px; color: #cbd8e9; margin-bottom: 10px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      font-size: 13px;
+      font-size: 12px;
       color: #9eb0c8;
     }
     .grid div {
@@ -65,31 +78,31 @@
       border-radius: 8px;
       border: 1px solid #223044;
     }
-    .grid b { display: block; color: #e5edf8; font-size: 15px; margin-top: 2px; }
+    .grid b { display: block; color: #e5edf8; font-size: 14px; margin-top: 2px; }
     button {
       border: 0;
       border-radius: 10px;
-      padding: 13px 16px;
-      font-size: 15px;
+      padding: 12px 14px;
+      font-size: 14px;
       font-weight: bold;
       cursor: pointer;
       color: #fff;
       background: #6d3ab8;
-      min-height: 48px;
-      flex: 1 1 160px;
+      min-height: 46px;
+      flex: 1 1 150px;
       touch-action: manipulation;
     }
     button.secondary { background: #344258; }
     button.active { background: #16a34a; }
-    button:active { opacity: 0.85; transform: scale(0.99); }
     .status { font-size: 12px; color: #d8b4fe; margin-top: 8px; line-height: 1.4; }
+    .warn { color: #fca5a5; }
     .speech-preview {
       margin-top: 10px;
       padding: 10px;
       background: #0d1726;
       border-radius: 8px;
       font-size: 13px;
-      color: #9eb0c8;
+      color: #cbd5e1;
       line-height: 1.45;
     }
     .best-box {
@@ -98,13 +111,13 @@
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 12px;
-      font-size: 14px;
+      font-size: 13px;
       color: #d1fae5;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .day-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 8px;
     }
     .day-card {
@@ -127,11 +140,7 @@
       margin-left: 4px;
       color: #0b1220;
     }
-    .chart-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-    }
+    .chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
     .wind-chart {
       display: grid;
       grid-template-columns: repeat(24, minmax(34px, 1fr));
@@ -140,7 +149,7 @@
       min-width: 820px;
     }
     .bar-col { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: #94a3b8; }
-    .bar-score { font-weight: bold; margin-bottom: 3px; font-size: 10px; }
+    .bar-score { font-weight: bold; margin-bottom: 3px; }
     .bar-wrap {
       width: 100%; height: 95px; background: #0d1726; border-radius: 4px;
       display: flex; align-items: flex-end; overflow: hidden; border: 1px solid #1e293b;
@@ -151,8 +160,8 @@
     .bar-hour { margin-top: 2px; }
     .legend { font-size: 11px; color: #94a3b8; margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap; }
     .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
-
-    @media (min-width: 600px) {
+    details summary { cursor: pointer; font-size: 13px; font-weight: bold; color: #bae6fd; }
+    @media (min-width: 640px) {
       .grid { grid-template-columns: repeat(4, 1fr); }
       body { padding: 18px; }
     }
@@ -161,74 +170,83 @@
 <body>
 
   <div class="panel">
-    <h1>7pv Aamusää & Windsurf</h1>
+    <h1>Tuuliopas — 7pv Sää & Windsurf</h1>
+    <div class="submeta" id="updatedMeta">Ei vielä päivitetty</div>
+
+    <div class="presets">
+      <button type="button" class="chip" id="preset-beg" onclick="applyPreset('beg')">Aloittelija (5–7 m/s)</button>
+      <button type="button" class="chip active" id="preset-mid" onclick="applyPreset('mid')">Perus (5 min, 9.5 ihanne)</button>
+      <button type="button" class="chip" id="preset-pro" onclick="applyPreset('pro')">Kova keli (9 min, 13 ihanne)</button>
+    </div>
 
     <div class="row">
-      <div class="field" style="flex: 2 1 180px;">
-        <label for="citySelect">Kaupunki</label>
-        <select id="citySelect" onchange="fetchWeather(false)">
-          <option value="61.4978,23.7610,Tampere">Tampere</option>
-          <option value="60.1699,24.9384,Helsinki">Helsinki</option>
-          <option value="60.4518,22.2666,Turku">Turku</option>
-          <option value="61.4851,21.7974,Pori">Pori (Yyteri)</option>
-          <option value="59.8233,22.9681,Hanko">Hanko</option>
-          <option value="65.0121,25.4651,Oulu">Oulu</option>
-          <option value="63.0951,21.6165,Vaasa">Vaasa</option>
-          <option value="62.2426,25.7473,Jyväskylä">Jyväskylä</option>
-          <option value="62.8924,27.6770,Kuopio">Kuopio</option>
-          <option value="60.9827,25.6612,Lahti">Lahti</option>
-        </select>
+      <div class="field" style="flex: 2 1 190px;">
+        <label for="spotSelect">Spotti / kaupunki</label>
+        <select id="spotSelect" onchange="fetchWeather(false)"></select>
       </div>
-      <div class="field" style="flex: 1 1 100px;">
+      <div class="field" style="flex: 1 1 95px;">
         <label for="minWind">Minimi (m/s)</label>
-        <input id="minWind" type="number" min="0" max="15" step="0.5" value="5" onchange="renderAllForecasts()">
+        <input id="minWind" type="number" min="0" max="20" step="0.5" value="5" onchange="onSettingsChange()">
       </div>
-      <div class="field" style="flex: 1 1 100px;">
+      <div class="field" style="flex: 1 1 95px;">
         <label for="idealWind">Ihanne (m/s)</label>
-        <input id="idealWind" type="number" min="5" max="22" step="0.5" value="9.5" onchange="renderAllForecasts()">
+        <input id="idealWind" type="number" min="4" max="25" step="0.5" value="9.5" onchange="onSettingsChange()">
       </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <label for="voiceSelect">Puheääni (Harri valitaan automaattisesti, jos löytyy)</label>
-        <select id="voiceSelect" onchange="saveVoicePreference()">
-          <option value="">Haetaan ääniä...</option>
-        </select>
+        <label for="startHour">Ikkuna alkaa (h)</label>
+        <input id="startHour" type="number" min="0" max="23" value="9" onchange="onSettingsChange()">
+      </div>
+      <div class="field">
+        <label for="endHour">Ikkuna päättyy (h)</label>
+        <input id="endHour" type="number" min="0" max="23" value="20" onchange="onSettingsChange()">
+      </div>
+      <div class="field" style="flex: 2 1 190px;">
+        <label for="voiceSelect">Puheääni (Harri etusijalla)</label>
+        <select id="voiceSelect" onchange="saveVoicePreference()"><option value="">Haetaan ääniä...</option></select>
       </div>
     </div>
 
+    <details style="margin-bottom:10px;">
+      <summary>+ Lisää tai päivitä oma spotti</summary>
+      <div class="row" style="margin-top:8px;">
+        <div class="field"><label for="customName">Nimi</label><input id="customName" type="text" placeholder="esim. Näsijärvi Ranta"></div>
+        <div class="field"><label for="customLat">Lat</label><input id="customLat" type="number" step="0.0001" placeholder="61.52"></div>
+        <div class="field"><label for="customLon">Lon</label><input id="customLon" type="number" step="0.0001" placeholder="23.72"></div>
+        <div class="field"><label for="customIdealDir">Paras suunta (°)</label><input id="customIdealDir" type="number" min="0" max="359" value="225"></div>
+      </div>
+      <button type="button" class="secondary" onclick="saveCustomSpot()">Tallenna oma spotti</button>
+    </details>
+
     <div id="weatherTemp" class="temp">-- °C</div>
-    <div id="weatherDesc" class="desc">Paina nappia hakeaksesi sään ja 7 pv tuuliennusteen</div>
+    <div id="weatherDesc" class="desc">Haetaan säätä...</div>
     <div class="grid">
       <div>Ylin / alin <b id="minMax">-- / --</b></div>
       <div>Tuuli nyt <b id="wind">-- m/s</b></div>
-      <div>Tuntuu kuin <b id="feelsLike">-- °C</b></div>
-      <div>Sade % <b id="precip">-- %</b></div>
+      <div>Rantatyyppi <b id="shoreType">--</b></div>
+      <div>Vesi (arvio) <b id="waterHint">--</b></div>
     </div>
 
     <div class="row" style="margin-top: 12px;">
-      <button onclick="fetchWeather(true)">Hae & lue ääneen</button>
-      <button class="secondary" onclick="stopSpeech()">Keskeytä puhe</button>
+      <button type="button" onclick="fetchWeather(true)">Päivitä & lue tiivistelmä</button>
+      <button type="button" class="secondary" onclick="stopSpeech()">Keskeytä</button>
     </div>
 
-    <div class="speech-preview" id="preview">Puheteksti näkyy tässä haun jälkeen...</div>
+    <div class="speech-preview" id="preview">Puhetiivistelmä näkyy tässä haun jälkeen...</div>
     <div class="status" id="voiceStatus"></div>
   </div>
 
-  <!-- 7 PÄIVÄN WINDSURF-YHTEENVETO -->
   <div class="panel">
-    <h2>Parhaat windsurf-päivät (7 pv, minimi <span id="minWindLabel">5.0</span> m/s)</h2>
-    <div id="weekSummary" class="best-box">Odotetaan tuulidataa...</div>
+    <h2>Parhaat windsurf-päivät (7 pv, klo <span id="winLabel">09–20</span>, min <span id="minWindLabel">5.0</span> m/s)</h2>
+    <div id="weekSummary" class="best-box">Odotetaan dataa...</div>
     <div id="dayCards" class="day-list"></div>
   </div>
 
-  <!-- 24H TUULIKARTTA -->
   <div class="panel">
-    <h2>Tuntikohtainen tuulikartta (24 h — pyyhkäise sivulle)</h2>
-    <div class="chart-scroll">
-      <div id="windChart" class="wind-chart"></div>
-    </div>
+    <h2>24 h tuulikartta (pyyhkäise sivulle)</h2>
+    <div class="chart-scroll"><div id="windChart" class="wind-chart"></div></div>
     <div class="legend">
       <span><span class="dot" style="background:#22c55e"></span>80–100 p</span>
       <span><span class="dot" style="background:#38bdf8"></span>55–79 p</span>
@@ -237,105 +255,101 @@
     </div>
   </div>
 
-  <!-- AJASTUS -->
   <div class="panel">
-    <h2>Automaattinen aamuilmoitus</h2>
+    <h2>Aamuajastus (kun välilehti on auki)</h2>
     <div class="row">
       <div class="field" style="flex: 1 1 120px;">
         <label for="alarmTime">Kellonaika</label>
         <input type="time" id="alarmTime" value="07:30">
       </div>
-      <button id="scheduleBtn" class="secondary" onclick="toggleSchedule()">Aktivoi aamuajastus</button>
+      <button type="button" id="scheduleBtn" class="secondary" onclick="toggleSchedule()">Aktivoi ajastus</button>
     </div>
-    <div class="status" id="status">Ajastus ei ole päällä. (Välilehden on pysyttävä auki taustalla.)</div>
+    <div class="status" id="status">Lukitusnäytön yli toimivaan push-hälytykseen suositellaan erillistä taustapalvelua (esim. ntfy/GitHub Actions).</div>
   </div>
 
   <script>
     "use strict";
 
+    const DEFAULT_SPOTS = [
+      { id: "tre", name: "Tampere (Pyhäjärvi/Näsijärvi)", lat: 61.4978, lon: 23.7610, idealDir: 235 },
+      { id: "pori", name: "Pori (Yyteri)", lat: 61.4851, lon: 21.7974, idealDir: 285 },
+      { id: "hanko", name: "Hanko", lat: 59.8233, lon: 22.9681, idealDir: 225 },
+      { id: "hki", name: "Helsinki", lat: 60.1699, lon: 24.9384, idealDir: 195 },
+      { id: "tku", name: "Turku", lat: 60.4518, lon: 22.2666, idealDir: 240 },
+      { id: "vaasa", name: "Vaasa", lat: 63.0951, lon: 21.6165, idealDir: 270 },
+      { id: "oulu", name: "Oulu", lat: 65.0121, lon: 25.4651, idealDir: 270 },
+      { id: "jkl", name: "Jyväskylä", lat: 62.2426, lon: 25.7473, idealDir: 210 }
+    ];
+
     let allVoices = [];
+    let cachedHourly = null;
+    let cachedSpot = null;
     let scheduleActive = false;
     let scheduleTimer = null;
     let lastSpokenDate = null;
-    let cachedHourly = null;
-    let cachedCityName = "Tampere";
 
-    function loadVoices() {
-      if (!("speechSynthesis" in window)) {
-        document.getElementById("voiceStatus").textContent = "Selain ei tue puhesynteesiä.";
-        return;
-      }
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return;
-      allVoices = voices;
-
-      const select = document.getElementById("voiceSelect");
-      const savedName = localStorage.getItem("preferredVoiceName") || "";
-
-      // Lajitellaan: ensin Harri, sitten muut suomenkieliset, sitten loput
-      const fiVoices = voices.filter(v =>
-        (v.lang || "").toLowerCase().startsWith("fi") ||
-        (v.name || "").toLowerCase().includes("harri") ||
-        (v.name || "").toLowerCase().includes("heidi") ||
-        (v.name || "").toLowerCase().includes("noora")
-      );
-      const listToShow = fiVoices.length ? fiVoices : voices;
-
-      select.innerHTML = listToShow.map(v => {
-        const idx = voices.indexOf(v);
-        return `<option value="${idx}">${v.name} (${v.lang})</option>`;
-      }).join("");
-
-      // Valitaan ensisijaisesti Harri (Natural/Online tai tavallinen), sitten tallennettu, sitten ensimmäinen fi-FI
-      let chosen =
-        voices.find(v => v.name.toLowerCase().includes("harri") && v.name.toLowerCase().includes("natural")) ||
-        voices.find(v => v.name.toLowerCase().includes("harri")) ||
-        voices.find(v => v.name === savedName) ||
-        fiVoices[0] ||
-        voices[0];
-
-      if (chosen) {
-        select.value = String(voices.indexOf(chosen));
-        const isHarri = chosen.name.toLowerCase().includes("harri");
-        document.getElementById("voiceStatus").textContent = isHarri
-          ? `Aktiivinen ääni: ${chosen.name} ✓`
-          : `Harri-ääntä ei löytynyt tältä laitteelta (löytyy Windowsin Edgestä). Käytössä: ${chosen.name}`;
-      }
+    function getSpots() {
+      try {
+        const custom = JSON.parse(localStorage.getItem("tuuliopas_custom_spots") || "[]");
+        return [...DEFAULT_SPOTS, ...custom];
+      } catch { return DEFAULT_SPOTS; }
     }
 
-    function saveVoicePreference() {
-      const idx = Number(document.getElementById("voiceSelect").value);
-      const v = allVoices[idx];
-      if (v) {
-        localStorage.setItem("preferredVoiceName", v.name);
-        document.getElementById("voiceStatus").textContent = `Aktiivinen ääni: ${v.name}`;
-      }
+    function populateSpots() {
+      const spots = getSpots();
+      const sel = document.getElementById("spotSelect");
+      const savedId = localStorage.getItem("tuuliopas_spot_id") || "tre";
+      sel.innerHTML = spots.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+      sel.value = spots.some(s => s.id === savedId) ? savedId : spots[0].id;
     }
 
-    function getSelectedVoice() {
-      const idx = Number(document.getElementById("voiceSelect").value);
-      return allVoices[idx]
-        || allVoices.find(v => v.name.toLowerCase().includes("harri"))
-        || allVoices.find(v => (v.lang || "").toLowerCase().startsWith("fi"))
-        || null;
+    function saveCustomSpot() {
+      const name = document.getElementById("customName").value.trim();
+      const lat = Number(document.getElementById("customLat").value);
+      const lon = Number(document.getElementById("customLon").value);
+      const idealDir = ((Number(document.getElementById("customIdealDir").value) % 360) + 360) % 360;
+      if (!name || Number.isNaN(lat) || Number.isNaN(lon)) return;
+      const custom = JSON.parse(localStorage.getItem("tuuliopas_custom_spots") || "[]");
+      const id = "custom_" + Date.now();
+      custom.push({ id, name, lat, lon, idealDir });
+      localStorage.setItem("tuuliopas_custom_spots", JSON.stringify(custom));
+      localStorage.setItem("tuuliopas_spot_id", id);
+      populateSpots();
+      fetchWeather(false);
     }
 
-    if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-      setTimeout(loadVoices, 500);
+    function applyPreset(mode) {
+      const minEl = document.getElementById("minWind");
+      const idealEl = document.getElementById("idealWind");
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (mode === "beg") { minEl.value = 5; idealEl.value = 6.5; document.getElementById("preset-beg").classList.add("active"); }
+      if (mode === "mid") { minEl.value = 5; idealEl.value = 9.5; document.getElementById("preset-mid").classList.add("active"); }
+      if (mode === "pro") { minEl.value = 9; idealEl.value = 13; document.getElementById("preset-pro").classList.add("active"); }
+      onSettingsChange();
     }
 
-    function weatherCodeToText(code) {
-      const map = {
-        0: "selkeää", 1: "enimmäkseen selkeää", 2: "puolipilvistä", 3: "pilvistä",
-        45: "sumua", 48: "huurtavaa sumua", 51: "kevyttä tihkusadetta", 53: "tihkusadetta",
-        55: "tiheää tihkusadetta", 61: "kevyttä vesisadetta", 63: "vesisadetta", 65: "rankkaa vesisadetta",
-        71: "kevyttä lumisadetta", 73: "lumisadetta", 75: "runsasta lumisadetta",
-        80: "kevyitä sadekuuroja", 81: "sadekuuroja", 82: "voimakkaita sadekuuroja",
-        85: "kevyitä lumikuuroja", 86: "voimakkaita lumikuuroja", 95: "ukkosta"
-      };
-      return map[code] || "vaihtelevaa säätä";
+    function onSettingsChange() {
+      renderAllForecasts();
+    }
+
+    function angleDiff(a, b) {
+      const d = Math.abs(((a - b) % 360) + 360) % 360;
+      return d > 180 ? 360 - d : d;
+    }
+
+    function classifyShore(windDir, idealDir) {
+      const diff = angleDiff(windDir, idealDir);
+      if (diff <= 45) return { label: "Onshore / hyvä", mod: 1.0 };
+      if (diff <= 95) return { label: "Side-onshore", mod: 0.92 };
+      if (diff <= 135) return { label: "Sivutuuli", mod: 0.78 };
+      return { label: "Offshore (varo)", mod: 0.55 };
+    }
+
+    function seasonalWaterHint() {
+      const m = new Date().getMonth() + 1;
+      if (m >= 6 && m <= 8) return "16–21 °C (märkäpuku/shorty)";
+      if (m === 5 || m === 9) return "10–16 °C (5/4 mm + tossut)";
+      return "1–8 °C (kuivapuku / talvikamat)";
     }
 
     function degToCompass(deg) {
@@ -344,31 +358,59 @@
     function degToSpoken(deg) {
       return ["pohjoisesta", "koillisesta", "idästä", "kaakosta", "etelästä", "lounaasta", "lännestä", "luoteesta"][Math.round(deg / 45) % 8];
     }
-    function formatFiDate(isoDate) {
-      const [y, m, d] = isoDate.split("-").map(Number);
+    function formatFiDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
       const dt = new Date(y, m - 1, d);
       return `${["su","ma","ti","ke","to","pe","la"][dt.getDay()]} ${d}.${m}.`;
     }
-    function formatFiDateSpoken(isoDate) {
-      const [y, m, d] = isoDate.split("-").map(Number);
+    function formatFiDateSpoken(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
       const dt = new Date(y, m - 1, d);
       return `${["sunnuntai","maanantai","tiistai","keskiviikko","torstai","perjantai","lauantai"][dt.getDay()]} ${d}.${m}.`;
     }
 
-    function calcWindsurfScore(wind, gust, minWind, idealWind) {
+    function calcScore(wind, gust, dir, idealDir, minWind, idealWind) {
       if (wind < minWind) return 0;
       const diff = Math.abs(wind - idealWind);
-      let score = Math.max(0, 100 - diff * 15);
-      const gustSpread = Math.max(0, gust - wind);
-      if (gustSpread > 4) score -= (gustSpread - 4) * 5;
+      let score = Math.max(0, 100 - diff * 14);
+      const gustGap = Math.max(0, gust - wind);
+      if (gustGap > 4) score -= (gustGap - 4) * 5;
       if (wind > 18) score -= (wind - 18) * 10;
+      score *= classifyShore(dir, idealDir).mod;
       return Math.round(Math.max(0, Math.min(100, score)));
     }
-    function scoreColor(score) {
-      if (score >= 80) return "#22c55e";
-      if (score >= 55) return "#38bdf8";
-      if (score >= 30) return "#f59e0b";
+
+    function scoreColor(s) {
+      if (s >= 80) return "#22c55e";
+      if (s >= 55) return "#38bdf8";
+      if (s >= 30) return "#f59e0b";
       return "#475569";
+    }
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      allVoices = voices;
+      const sel = document.getElementById("voiceSelect");
+      const saved = localStorage.getItem("preferredVoiceName") || "";
+      const fi = voices.filter(v => (v.lang || "").toLowerCase().startsWith("fi") || /harri|heidi|noora/i.test(v.name));
+      const list = fi.length ? fi : voices;
+      sel.innerHTML = list.map(v => `<option value="${voices.indexOf(v)}">${v.name} (${v.lang})</option>`).join("");
+      const chosen =
+        voices.find(v => /harri/i.test(v.name) && /natural/i.test(v.name)) ||
+        voices.find(v => /harri/i.test(v.name)) ||
+        voices.find(v => v.name === saved) ||
+        list[0];
+      if (chosen) {
+        sel.value = String(voices.indexOf(chosen));
+        document.getElementById("voiceStatus").textContent = `Ääni: ${chosen.name}`;
+      }
+    }
+
+    function saveVoicePreference() {
+      const v = allVoices[Number(document.getElementById("voiceSelect").value)];
+      if (v) localStorage.setItem("preferredVoiceName", v.name);
     }
 
     function speakText(text) {
@@ -377,86 +419,86 @@
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "fi-FI";
-      u.rate = 1.0;
-      u.pitch = 1.0;
-      const chosen = getSelectedVoice();
-      if (chosen) u.voice = chosen;
+      const v = allVoices[Number(document.getElementById("voiceSelect").value)];
+      if (v) u.voice = v;
       window.speechSynthesis.speak(u);
     }
 
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
-    function fmtNum(n) {
-      return Number(n).toFixed(1).replace(".", " pilkku ");
+    function stopSpeech() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+    function fmtNum(n) { return Number(n).toFixed(1).replace(".", " pilkku "); }
+
+    function inWindow(hourNum, startH, endH) {
+      if (startH <= endH) return hourNum >= startH && hourNum <= endH;
+      return hourNum >= startH || hourNum <= endH;
     }
 
     function renderAllForecasts() {
-      if (!cachedHourly) return { surfDays: [] };
-
+      if (!cachedHourly || !cachedSpot) return { surfDays: [] };
       const minWind = Math.max(0, Number(document.getElementById("minWind").value) || 5);
       const idealWind = Math.max(minWind, Number(document.getElementById("idealWind").value) || 9.5);
+      const startH = Math.min(23, Math.max(0, Number(document.getElementById("startHour").value) || 0));
+      const endH = Math.min(23, Math.max(0, Number(document.getElementById("endHour").value) || 23));
+
       document.getElementById("minWindLabel").textContent = minWind.toFixed(1);
+      document.getElementById("winLabel").textContent = `${String(startH).padStart(2,"0")}–${String(endH).padStart(2,"0")}`;
 
       const byDay = new Map();
       for (let i = 0; i < cachedHourly.time.length; i++) {
         const ts = cachedHourly.time[i];
-        const dateKey = ts.slice(0, 10);
-        const hour = ts.slice(11, 16);
+        const day = ts.slice(0, 10);
+        const hourStr = ts.slice(11, 16);
+        const hourNum = Number(ts.slice(11, 13));
         const wind = cachedHourly.wind_speed_10m[i] ?? 0;
         const gust = cachedHourly.wind_gusts_10m[i] ?? wind;
         const dir = cachedHourly.wind_direction_10m[i] ?? 0;
-        const score = calcWindsurfScore(wind, gust, minWind, idealWind);
-
-        if (!byDay.has(dateKey)) byDay.set(dateKey, []);
-        byDay.get(dateKey).push({ ts, hour, wind, gust, dir, score });
+        const score = calcScore(wind, gust, dir, cachedSpot.idealDir, minWind, idealWind);
+        if (!byDay.has(day)) byDay.set(day, []);
+        byDay.get(day).push({ hourStr, hourNum, wind, gust, dir, score });
       }
 
       const daySummaries = [];
-      for (const [dateKey, hours] of byDay.entries()) {
-        const valid = hours.filter(h => h.wind >= minWind);
-        if (!valid.length) {
-          daySummaries.push({ dateKey, validCount: 0, best: null });
-          continue;
-        }
-        const best = [...valid].sort((a, b) => b.score - a.score || b.wind - a.wind)[0];
-        daySummaries.push({ dateKey, validCount: valid.length, best });
+      for (const [day, hours] of byDay.entries()) {
+        const windowed = hours.filter(h => inWindow(h.hourNum, startH, endH) && h.wind >= minWind);
+        if (!windowed.length) { daySummaries.push({ day, best: null, count: 0 }); continue; }
+        const best = [...windowed].sort((a, b) => b.score - a.score || b.wind - a.wind)[0];
+        daySummaries.push({ day, best, count: windowed.length });
       }
 
-      const surfDays = daySummaries.filter(d => d.best !== null).sort((a, b) => b.best.score - a.best.score || b.best.wind - a.best.wind);
-
+      const surfDays = daySummaries.filter(d => d.best).sort((a, b) => b.best.score - a.best.score || b.best.wind - a.best.wind);
       const summaryEl = document.getElementById("weekSummary");
       if (surfDays.length) {
         const top = surfDays[0];
+        const shore = classifyShore(top.best.dir, cachedSpot.idealDir).label;
         const top3 = surfDays.slice(0, 3).map(d =>
-          `${formatFiDate(d.dateKey)} klo ${d.best.hour} (${d.best.wind.toFixed(1)} m/s, ${degToCompass(d.best.dir)}, ${d.best.score} p)`
+          `${formatFiDate(d.day)} klo ${d.best.hourStr} (${d.best.wind.toFixed(1)} m/s, ${degToCompass(d.best.dir)}, ${d.best.score} p)`
         ).join(" · ");
         summaryEl.innerHTML =
-          `<b>Ykköspäivä (${cachedCityName}): ${formatFiDate(top.dateKey)} klo ${top.best.hour}</b> — ` +
+          `<b>Paras ikkuna: ${formatFiDate(top.day)} klo ${top.best.hourStr}</b> — ` +
           `<b>${top.best.wind.toFixed(1)} m/s</b> (puuskat ${top.best.gust.toFixed(1)}), ` +
-          `<b>${degToSpoken(top.best.dir)}</b> (${degToCompass(top.best.dir)}), <b>${top.best.score}/100 p</b>.<br>` +
+          `<b>${degToSpoken(top.best.dir)}</b> (${shore}), <b>${top.best.score}/100 p</b>.<br>` +
           `<span style="font-size:12px;color:#a7f3d0">Top 3: ${top3}</span>`;
       } else {
-        summaryEl.innerHTML = `Seuraavan 7 pv aikana ei ole tunteja yli <b>${minWind.toFixed(1)} m/s</b> (${cachedCityName}).`;
+        summaryEl.innerHTML = `Valitussa aikaikkunassa ei ole tunteja yli <b>${minWind.toFixed(1)} m/s</b>.`;
       }
 
       document.getElementById("dayCards").innerHTML = daySummaries.map(d => {
         if (!d.best) {
-          return `<div class="day-card"><div class="day-title">${formatFiDate(d.dateKey)}</div><div style="color:#64748b">Alle ${minWind.toFixed(1)} m/s</div></div>`;
+          return `<div class="day-card"><div class="day-title">${formatFiDate(d.day)}</div><div style="color:#64748b">Ei sopivaa ikkunaa</div></div>`;
         }
         const col = scoreColor(d.best.score);
         const cls = d.best.score >= 80 ? "good" : d.best.score >= 55 ? "ok" : "";
+        const shore = classifyShore(d.best.dir, cachedSpot.idealDir).label;
         return `<div class="day-card ${cls}">
-          <div class="day-title">${formatFiDate(d.dateKey)} <span class="score-pill" style="background:${col}">${d.best.score} p</span></div>
-          <div>Aika: <b>klo ${d.best.hour}</b> (${d.validCount} h)</div>
-          <div>Tuuli: <b>${d.best.wind.toFixed(1)} m/s</b> (${d.best.gust.toFixed(1)})</div>
-          <div>Suunta: <b>${degToSpoken(d.best.dir)}</b></div>
+          <div class="day-title">${formatFiDate(d.day)} <span class="score-pill" style="background:${col}">${d.best.score} p</span></div>
+          <div>Klo <b>${d.best.hourStr}</b> (${d.count} h)</div>
+          <div><b>${d.best.wind.toFixed(1)} m/s</b> (puuskat ${d.best.gust.toFixed(1)})</div>
+          <div>${degToSpoken(d.best.dir)} · ${shore}</div>
         </div>`;
       }).join("");
 
       const now = new Date();
-      const currentHourISO = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}T${String(now.getHours()).padStart(2,"0")}:00`;
-      let startIdx = cachedHourly.time.findIndex(t => t >= currentHourISO);
+      const nowIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}T${String(now.getHours()).padStart(2,"0")}:00`;
+      let startIdx = cachedHourly.time.findIndex(t => t >= nowIso);
       if (startIdx < 0) startIdx = 0;
 
       const slice = [];
@@ -464,20 +506,19 @@
         const wind = cachedHourly.wind_speed_10m[i] ?? 0;
         const gust = cachedHourly.wind_gusts_10m[i] ?? wind;
         const dir = cachedHourly.wind_direction_10m[i] ?? 0;
-        slice.push({ hourLabel: cachedHourly.time[i].slice(11, 13), wind, gust, dir, score: calcWindsurfScore(wind, gust, minWind, idealWind) });
+        slice.push({ h: cachedHourly.time[i].slice(11, 13), wind, dir, score: calcScore(wind, gust, dir, cachedSpot.idealDir, minWind, idealWind) });
       }
-
       const maxWind = Math.max(12, ...slice.map(x => x.wind));
       document.getElementById("windChart").innerHTML = slice.map(x => {
         const hPct = Math.max(6, Math.round((x.wind / maxWind) * 100));
         const col = scoreColor(x.score);
-        const arrowStyle = `transform: rotate(${(x.dir + 180) % 360}deg); display:inline-block;`;
+        const rot = `transform:rotate(${(x.dir + 180) % 360}deg);display:inline-block;`;
         return `<div class="bar-col">
           <div class="bar-score" style="color:${col}">${x.score}</div>
           <div class="bar-wrap"><div class="bar" style="height:${hPct}%;background:${col}"></div></div>
           <div class="bar-wind">${x.wind.toFixed(1)}</div>
-          <div class="bar-dir"><span style="${arrowStyle}">↑</span></div>
-          <div class="bar-hour">${x.hourLabel}</div>
+          <div class="bar-dir"><span style="${rot}">↑</span></div>
+          <div class="bar-hour">${x.h}</div>
         </div>`;
       }).join("");
 
@@ -485,19 +526,25 @@
     }
 
     async function fetchWeather(shouldSpeak = true) {
-      const [lat, lon, cityName] = document.getElementById("citySelect").value.split(",");
-      cachedCityName = cityName;
+      const spotId = document.getElementById("spotSelect").value;
+      const spot = getSpots().find(s => s.id === spotId) || DEFAULT_SPOTS[0];
+      cachedSpot = spot;
+      localStorage.setItem("tuuliopas_spot_id", spot.id);
 
       const url =
-        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+        `https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}` +
         `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m` +
         `&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m` +
         `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
         `&wind_speed_unit=ms&forecast_days=7&timezone=Europe%2FHelsinki`;
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
       try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error("Verkkovirhe " + res.status);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
         cachedHourly = data.hourly;
@@ -505,43 +552,35 @@
         const d = data.daily;
 
         const temp = Math.round(c.temperature_2m);
-        const feels = Math.round(c.apparent_temperature);
         const wind = c.wind_speed_10m;
         const windDir = c.wind_direction_10m ?? 0;
-        const desc = weatherCodeToText(c.weather_code);
         const tMax = Math.round(d.temperature_2m_max[0]);
         const tMin = Math.round(d.temperature_2m_min[0]);
-        const precip = d.precipitation_probability_max[0] ?? 0;
+        const shore = classifyShore(windDir, spot.idealDir);
 
         document.getElementById("weatherTemp").textContent = `${temp} °C`;
-        document.getElementById("weatherDesc").textContent = `${cityName}: ${desc.charAt(0).toUpperCase() + desc.slice(1)}`;
+        document.getElementById("weatherDesc").textContent = `${spot.name} · Tuntuu ${Math.round(c.apparent_temperature)} °C · Sade ${d.precipitation_probability_max[0] ?? 0}%`;
         document.getElementById("minMax").textContent = `${tMax}° / ${tMin}°`;
         document.getElementById("wind").textContent = `${wind.toFixed(1)} m/s (${degToCompass(windDir)})`;
-        document.getElementById("feelsLike").textContent = `${feels} °C`;
-        document.getElementById("precip").textContent = `${precip} %`;
+        document.getElementById("shoreType").textContent = shore.label;
+        document.getElementById("waterHint").textContent = seasonalWaterHint();
+        document.getElementById("updatedMeta").textContent = `Päivitetty ${new Date().toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" })}`;
 
         const { surfDays } = renderAllForecasts();
 
         if (shouldSpeak) {
-          const minWind = Number(document.getElementById("minWind").value) || 5;
-          let surfSpeech = "";
-          if (surfDays && surfDays.length) {
-            const top3 = surfDays.slice(0, 3).map(x =>
-              `${formatFiDateSpoken(x.dateKey)} kello ${x.best.hour.replace(":", " ")}, tuuli ${fmtNum(x.best.wind)} metriä sekunnissa ${degToSpoken(x.best.dir)}, pisteet ${x.best.score}`
-            );
-            surfSpeech = ` Seuraavan seitsemän päivän parhaat windsurf-hetket, minimi ${fmtNum(minWind)} metriä sekunnissa: ${top3.join(". ")}.`;
-          } else {
-            surfSpeech = ` Seuraavan seitsemän päivän aikana ei ole tunteja, joissa tuuli ylittäisi ${fmtNum(minWind)} metriä sekunnissa.`;
-          }
-
-          speakText(
-            `Huomenta. ${cityName}, sää nyt: ${desc}, ${temp} astetta, tuuli ${degToSpoken(windDir)} ${fmtNum(wind)} metriä sekunnissa. ` +
-            `Tänään ylin ${tMax} ja alin ${tMin} astetta, sateen todennäköisyys ${precip} prosenttia.` + surfSpeech
-          );
+          const topSummary = surfDays.slice(0, 3).map(x =>
+            `${formatFiDateSpoken(x.day)} kello ${x.best.hourStr.replace(":", " ")}, ${fmtNum(x.best.wind)} m/s ${degToSpoken(x.best.dir)}`
+          ).join(". ");
+          const speech = topSummary
+            ? `${spot.name}: nyt ${temp} astetta, tuuli ${degToSpoken(windDir)} ${fmtNum(wind)} m/s. Parhaat ikkunat: ${topSummary}.`
+            : `${spot.name}: nyt ${temp} astetta, ei sopivaa windsurf-ikkunaa valitulla rajalla.`;
+          speakText(speech);
         }
       } catch (err) {
-        document.getElementById("weatherDesc").textContent = "Sään haku epäonnistui.";
-        if (shouldSpeak) speakText("Valitettavasti sään haku epäonnistui.");
+        clearTimeout(timeoutId);
+        document.getElementById("updatedMeta").innerHTML = `<span class="warn">Haku epäonnistui (${err.message || "aikakatkaisu"})</span>`;
+        if (shouldSpeak) speakText("Sään haku epäonnistui.");
       }
     }
 
@@ -552,15 +591,15 @@
         scheduleActive = false;
         clearInterval(scheduleTimer);
         btn.classList.remove("active");
-        btn.textContent = "Aktivoi aamuajastus";
-        status.textContent = "Ajastus ei ole päällä.";
+        btn.textContent = "Aktivoi ajastus";
+        status.textContent = "Ajastus pysäytetty.";
         return;
       }
       scheduleActive = true;
       btn.classList.add("active");
-      btn.textContent = "Aamuajastus päällä (pysäytä)";
+      btn.textContent = "Ajastus päällä";
       const target = document.getElementById("alarmTime").value;
-      status.textContent = `Ääni lukee sään ja 7 pv ennusteen joka aamu klo ${target}.`;
+      status.textContent = `Ajastettu klo ${target}. Pidä välilehti auki.`;
       speakText("Aamuajastus aktivoitu kello " + target.replace(":", " "));
 
       scheduleTimer = setInterval(() => {
@@ -574,6 +613,12 @@
       }, 15000);
     }
 
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      setTimeout(loadVoices, 500);
+    }
+    populateSpots();
     fetchWeather(false);
   </script>
 </body>
